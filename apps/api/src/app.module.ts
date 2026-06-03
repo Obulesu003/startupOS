@@ -13,6 +13,7 @@ import { DepartmentsModule } from "./departments/departments.module";
 import { DesignationsModule } from "./designations/designations.module";
 import { AttendanceModule } from "./attendance/attendance.module";
 import { LeavesModule } from "./leaves/leaves.module";
+import { AssetsModule } from "./assets/assets.module";
 import { JwtAuthGuard } from "./auth/jwt-auth.guard";
 import { RolesGuard } from "./common/guards/roles.guard";
 import { AuditLogInterceptor } from "./common/interceptors/audit-log.interceptor";
@@ -30,6 +31,7 @@ import { AuditLogInterceptor } from "./common/interceptors/audit-log.interceptor
     DesignationsModule,
     AttendanceModule,
     LeavesModule,
+    AssetsModule,
   ],
   controllers: [AppController],
   providers: [

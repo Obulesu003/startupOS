@@ -22,6 +22,7 @@ model Company {
   invitations Invitation[]
   auditLogs AuditLog[]
   leaveTypes LeaveType[]
+  assets Asset[]
 
   @@map("companies")
 }
@@ -69,6 +70,7 @@ model User {
   leaveRequests LeaveRequest[] @relation("LeaveRequests")
   approvals     LeaveRequest[] @relation("LeaveApprovals")
   leaveBalances LeaveBalance[]
+  assetAssignments AssetAssignment[]
 
   passwordResetToken   String?   @unique
   passwordResetExpires DateTime?
@@ -246,4 +248,51 @@ model LeaveRequest {
   @@index([status])
   @@index([startDate])
   @@map("leave_requests")
+}
+
+model Asset {
+  id              String   @id @default(cuid())
+  name            String
+  type            String   // Laptop, Monitor, Phone, etc.
+  serialNumber    String?
+  model           String?
+  purchaseDate    DateTime?
+  warrantyExpiry  DateTime?
+  status          AssetStatus @default(AVAILABLE)
+  companyId       String
+  company         Company  @relation(fields: [companyId], references: [id])
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  assignments     AssetAssignment[]
+
+  @@index([companyId])
+  @@index([status])
+  @@map("assets")
+}
+
+model AssetAssignment {
+  id          String   @id @default(cuid())
+  assetId     String
+  asset       Asset    @relation(fields: [assetId], references: [id])
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  assignedAt  DateTime @default(now())
+  returnedAt  DateTime?
+  condition   String?  // Good, Fair, Damaged, Lost
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([assetId])
+  @@index([userId])
+  @@map("asset_assignments")
+}
+
+enum AssetStatus {
+  AVAILABLE
+  ASSIGNED
+  DAMAGED
+  LOST
+  DISPOSED
 }

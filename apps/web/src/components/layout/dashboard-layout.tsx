@@ -10,6 +10,7 @@ import {
   Briefcase,
   Clock,
   CalendarDays,
+  Package,
   LogOut,
 } from "lucide-react";
 
@@ -20,6 +21,7 @@ const navItems = [
   { href: "/designations", label: "Designations", icon: Briefcase },
   { href: "/attendance", label: "Attendance", icon: Clock },
   { href: "/leaves", label: "Leaves", icon: CalendarDays },
+  { href: "/assets", label: "Assets", icon: Package },
 ];
 
 export default function DashboardLayout({
