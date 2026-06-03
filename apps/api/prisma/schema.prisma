@@ -1,0 +1,108 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Company {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  logoUrl   String?
+  domain    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users     User[]
+  departments Department[]
+  designations Designation[]
+
+  @@map("companies")
+}
+
+model User {
+  id            String   @id @default(cuid())
+  email         String
+  passwordHash  String
+  firstName     String
+  lastName      String
+  role          UserRole
+  avatarUrl     String?
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  companyId     String
+  company       Company  @relation(fields: [companyId], references: [id])
+
+  departmentId  String?
+  department    Department? @relation(fields: [departmentId], references: [id])
+
+  designationId String?
+  designation   Designation? @relation(fields: [designationId], references: [id])
+
+  managerId     String?
+  manager       User?    @relation("ManagerReports", fields: [managerId], references: [id])
+  reports       User[]   @relation("ManagerReports")
+
+  auditLogs     AuditLog[]
+
+  @@unique([email, companyId])
+  @@map("users")
+}
+
+model Department {
+  id        String   @id @default(cuid())
+  name      String
+  companyId String
+  company   Company  @relation(fields: [companyId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users     User[]
+
+  @@unique([name, companyId])
+  @@map("departments")
+}
+
+model Designation {
+  id        String   @id @default(cuid())
+  name      String
+  companyId String
+  company   Company  @relation(fields: [companyId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users     User[]
+
+  @@unique([name, companyId])
+  @@map("designations")
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  action    String
+  entity    String
+  entityId  String?
+  oldValue  String?
+  newValue  String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  companyId String
+  createdAt DateTime @default(now())
+
+  @@map("audit_logs")
+}
+
+enum UserRole {
+  SUPER_ADMIN
+  FOUNDER
+  HR
+  RECRUITER
+  MANAGER
+  EMPLOYEE
+  FINANCE
+}

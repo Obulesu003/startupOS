@@ -1,0 +1,71 @@
+export enum UserRole {
+  SUPER_ADMIN = "SUPER_ADMIN",
+  FOUNDER = "FOUNDER",
+  HR = "HR",
+  RECRUITER = "RECRUITER",
+  MANAGER = "MANAGER",
+  EMPLOYEE = "EMPLOYEE",
+  FINANCE = "FINANCE",
+}
+
+export enum LeaveStatus {
+  PENDING = "PENDING",
+  APPROVED = "APPROVED",
+  REJECTED = "REJECTED",
+}
+
+export enum LeaveType {
+  SICK = "SICK",
+  CASUAL = "CASUAL",
+  PAID = "PAID",
+  UNPAID = "UNPAID",
+}
+
+export enum CandidateStatus {
+  APPLIED = "APPLIED",
+  SCREENING = "SCREENING",
+  INTERVIEW = "INTERVIEW",
+  ASSESSMENT = "ASSESSMENT",
+  OFFER = "OFFER",
+  HIRED = "HIRED",
+  REJECTED = "REJECTED",
+}
+
+export enum LeadStatus {
+  LEAD = "LEAD",
+  QUALIFIED = "QUALIFIED",
+  PROPOSAL = "PROPOSAL",
+  NEGOTIATION = "NEGOTIATION",
+  WON = "WON",
+  LOST = "LOST",
+}
+
+export enum InvestorStatus {
+  RESEARCH = "RESEARCH",
+  OUTREACH = "OUTREACH",
+  MEETING_SCHEDULED = "MEETING_SCHEDULED",
+  DUE_DILIGENCE = "DUE_DILIGENCE",
+  NEGOTIATION = "NEGOTIATION",
+  CLOSED = "CLOSED",
+}
+
+export enum TaskStatus {
+  TODO = "TODO",
+  IN_PROGRESS = "IN_PROGRESS",
+  REVIEW = "REVIEW",
+  DONE = "DONE",
+}
+
+export enum TaskPriority {
+  LOW = "LOW",
+  MEDIUM = "MEDIUM",
+  HIGH = "HIGH",
+  URGENT = "URGENT",
+}
+
+export enum AssetStatus {
+  AVAILABLE = "AVAILABLE",
+  ASSIGNED = "ASSIGNED",
+  RETURNED = "RETURNED",
+  DAMAGED = "DAMAGED",
+}
