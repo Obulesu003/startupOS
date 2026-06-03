@@ -15,6 +15,7 @@ const ROLE_ROUTES: Record<string, string[]> = {
   "/attendance": ["SUPER_ADMIN", "FOUNDER", "HR", "RECRUITER", "MANAGER", "EMPLOYEE", "FINANCE"],
   "/departments": ["SUPER_ADMIN", "FOUNDER", "HR"],
   "/designations": ["SUPER_ADMIN", "FOUNDER", "HR"],
+  "/leaves": ["SUPER_ADMIN", "FOUNDER", "HR", "RECRUITER", "MANAGER", "EMPLOYEE", "FINANCE"],
 };
 
 export default auth((req) => {

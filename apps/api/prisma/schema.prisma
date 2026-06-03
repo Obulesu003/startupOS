@@ -21,6 +21,7 @@ model Company {
   designations Designation[]
   invitations Invitation[]
   auditLogs AuditLog[]
+  leaveTypes LeaveType[]
 
   @@map("companies")
 }
@@ -65,6 +66,9 @@ model User {
 
   auditLogs     AuditLog[]
   attendance    Attendance[]
+  leaveRequests LeaveRequest[] @relation("LeaveRequests")
+  approvals     LeaveRequest[] @relation("LeaveApprovals")
+  leaveBalances LeaveBalance[]
 
   passwordResetToken   String?   @unique
   passwordResetExpires DateTime?
@@ -168,6 +172,13 @@ enum AttendanceStatus {
   HALF_DAY
 }
 
+enum LeaveStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
 enum UserRole {
   SUPER_ADMIN
   FOUNDER
@@ -176,4 +187,63 @@ enum UserRole {
   MANAGER
   EMPLOYEE
   FINANCE
+}
+
+model LeaveType {
+  id          String   @id @default(cuid())
+  name        String
+  daysAllowed Int      @default(0)
+  carryForward Boolean @default(false)
+  companyId   String
+  company     Company  @relation(fields: [companyId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  leaveRequests LeaveRequest[]
+  leaveBalances LeaveBalance[]
+
+  @@unique([name, companyId])
+  @@map("leave_types")
+}
+
+model LeaveBalance {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  leaveTypeId String
+  leaveType   LeaveType @relation(fields: [leaveTypeId], references: [id])
+  year        Int
+  totalDays   Int      @default(0)
+  usedDays    Float    @default(0)
+  pendingDays Float    @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([userId, leaveTypeId, year])
+  @@index([userId])
+  @@map("leave_balances")
+}
+
+model LeaveRequest {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation("LeaveRequests", fields: [userId], references: [id])
+  leaveTypeId String
+  leaveType   LeaveType @relation(fields: [leaveTypeId], references: [id])
+  startDate   DateTime @db.Date
+  endDate     DateTime @db.Date
+  days        Float
+  reason      String?
+  status      LeaveStatus @default(PENDING)
+  approverId  String?
+  approver    User?    @relation("LeaveApprovals", fields: [approverId], references: [id])
+  approvedAt  DateTime?
+  rejectionReason String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([userId])
+  @@index([status])
+  @@index([startDate])
+  @@map("leave_requests")
 }
