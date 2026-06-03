@@ -64,6 +64,7 @@ model User {
   reports       User[]   @relation("ManagerReports")
 
   auditLogs     AuditLog[]
+  attendance    Attendance[]
 
   passwordResetToken   String?   @unique
   passwordResetExpires DateTime?
@@ -138,6 +139,33 @@ model AuditLog {
   @@index([companyId])
   @@index([createdAt])
   @@map("audit_logs")
+}
+
+model Attendance {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  date        DateTime @db.Date
+  clockIn     DateTime?
+  clockOut    DateTime?
+  status      AttendanceStatus @default(ABSENT)
+  workHours   Float?
+  notes       String?
+  correctedBy String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([userId, date])
+  @@index([userId])
+  @@index([date])
+  @@map("attendance")
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  LATE
+  HALF_DAY
 }
 
 enum UserRole {

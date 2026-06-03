@@ -4,7 +4,7 @@ import { NextResponse, NextRequest } from "next/server";
 const PUBLIC_ROUTES = ["/login", "/reset-password", "/accept-invitation"];
 const ROLE_ROUTES: Record<string, string[]> = {
   "/dashboard": ["SUPER_ADMIN", "FOUNDER", "HR", "RECRUITER", "MANAGER", "EMPLOYEE", "FINANCE"],
-  "/employees": ["SUPER_ADMIN", "FOUNDER", "HR"],
+  "/employees": ["SUPER_ADMIN", "FOUNDER", "HR", "MANAGER"],
   "/recruitment": ["SUPER_ADMIN", "FOUNDER", "HR", "RECRUITER"],
   "/crm": ["SUPER_ADMIN", "FOUNDER", "MANAGER"],
   "/projects": ["SUPER_ADMIN", "FOUNDER", "MANAGER"],
@@ -12,6 +12,9 @@ const ROLE_ROUTES: Record<string, string[]> = {
   "/compliance": ["SUPER_ADMIN", "FOUNDER", "FINANCE"],
   "/documents": ["SUPER_ADMIN", "FOUNDER", "HR"],
   "/settings": ["SUPER_ADMIN", "FOUNDER"],
+  "/attendance": ["SUPER_ADMIN", "FOUNDER", "HR", "RECRUITER", "MANAGER", "EMPLOYEE", "FINANCE"],
+  "/departments": ["SUPER_ADMIN", "FOUNDER", "HR"],
+  "/designations": ["SUPER_ADMIN", "FOUNDER", "HR"],
 };
 
 export default auth((req) => {
