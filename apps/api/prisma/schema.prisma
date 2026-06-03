@@ -19,6 +19,8 @@ model Company {
   users     User[]
   departments Department[]
   designations Designation[]
+  invitations Invitation[]
+  auditLogs AuditLog[]
 
   @@map("companies")
 }
@@ -32,6 +34,7 @@ model User {
   role          UserRole
   avatarUrl     String?
   isActive      Boolean  @default(true)
+  emailVerified DateTime?
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
@@ -50,7 +53,12 @@ model User {
 
   auditLogs     AuditLog[]
 
+  passwordResetToken   String?   @unique
+  passwordResetExpires DateTime?
+
   @@unique([email, companyId])
+  @@index([companyId])
+  @@index([role])
   @@map("users")
 }
 
@@ -82,6 +90,23 @@ model Designation {
   @@map("designations")
 }
 
+model Invitation {
+  id        String   @id @default(cuid())
+  email     String
+  role      UserRole
+  token     String   @unique
+  expiresAt DateTime
+  acceptedAt DateTime?
+  companyId String
+  company   Company  @relation(fields: [companyId], references: [id])
+  invitedBy String
+  createdAt DateTime @default(now())
+
+  @@unique([email, companyId])
+  @@index([token])
+  @@map("invitations")
+}
+
 model AuditLog {
   id        String   @id @default(cuid())
   action    String
@@ -92,8 +117,11 @@ model AuditLog {
   userId    String
   user      User     @relation(fields: [userId], references: [id])
   companyId String
+  company   Company  @relation(fields: [companyId], references: [id])
   createdAt DateTime @default(now())
 
+  @@index([companyId])
+  @@index([createdAt])
   @@map("audit_logs")
 }
 

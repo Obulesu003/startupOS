@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { signOut } from "next-auth/react";
 import { api } from "@/lib/api";
 
 export default function DashboardPage() {
@@ -16,7 +17,19 @@ export default function DashboardPage() {
 
   return (
     <main className="min-h-screen p-8">
-      <h1 className="text-3xl font-bold mb-6">Founder Dashboard</h1>
+      <div className="flex items-center justify-between mb-6">
+        <h1 className="text-3xl font-bold">Founder Dashboard</h1>
+        <button
+          onClick={() => {
+            localStorage.removeItem("token");
+            signOut({ callbackUrl: "/login" });
+          }}
+          className="rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-muted transition-colors"
+        >
+          Sign Out
+        </button>
+      </div>
+
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="rounded-lg border p-4">
           <h2 className="text-sm font-medium text-muted-foreground mb-1">
