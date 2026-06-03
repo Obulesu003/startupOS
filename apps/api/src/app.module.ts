@@ -8,6 +8,9 @@ import { AuthModule } from "./auth/auth.module";
 import { UsersModule } from "./users/users.module";
 import { CompaniesModule } from "./companies/companies.module";
 import { MailModule } from "./mail/mail.module";
+import { EmployeesModule } from "./employees/employees.module";
+import { DepartmentsModule } from "./departments/departments.module";
+import { DesignationsModule } from "./designations/designations.module";
 import { JwtAuthGuard } from "./auth/jwt-auth.guard";
 import { RolesGuard } from "./common/guards/roles.guard";
 import { AuditLogInterceptor } from "./common/interceptors/audit-log.interceptor";
@@ -20,6 +23,9 @@ import { AuditLogInterceptor } from "./common/interceptors/audit-log.interceptor
     UsersModule,
     CompaniesModule,
     MailModule,
+    EmployeesModule,
+    DepartmentsModule,
+    DesignationsModule,
   ],
   controllers: [AppController],
   providers: [

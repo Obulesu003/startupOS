@@ -35,6 +35,18 @@ model User {
   avatarUrl     String?
   isActive      Boolean  @default(true)
   emailVerified DateTime?
+
+  // Employee profile fields
+  phone         String?
+  dateOfBirth   DateTime?
+  joiningDate   DateTime?
+  employeeId    String?  // Custom company employee ID
+  address       String?
+  city          String?
+  state         String?
+  country       String?
+  zipCode       String?
+
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
@@ -57,8 +69,11 @@ model User {
   passwordResetExpires DateTime?
 
   @@unique([email, companyId])
+  @@unique([employeeId, companyId])
   @@index([companyId])
   @@index([role])
+  @@index([departmentId])
+  @@index([designationId])
   @@map("users")
 }
 
